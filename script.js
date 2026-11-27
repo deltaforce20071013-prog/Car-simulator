@@ -1,8 +1,89 @@
 
 import * as THREE from "three";
 
-import { OrbitControls } from
-  "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+// FIXED DRIVER CAMERA
+
+const cameraPosition = new THREE.Vector3(-0.8, 1.55, 0.35);
+
+camera.position.copy(cameraPosition);
+
+let yaw = 0;
+let pitch = 0.08;
+
+const maxYaw = 1.15;
+const maxPitch = 0.55;
+const minPitch = -0.4;
+
+let dragging = false;
+let lastX = 0;
+let lastY = 0;
+
+const sensitivity = 0.004;
+
+function updateCamera() {
+  camera.position.copy(cameraPosition);
+
+  camera.rotation.order = "YXZ";
+  camera.rotation.y = yaw;
+  camera.rotation.x = pitch;
+  camera.rotation.z = 0;
+}
+
+function resetCamera() {
+  yaw = 0;
+  pitch = 0.08;
+  updateCamera();
+}
+
+container.addEventListener("pointerdown", (e) => {
+  dragging = true;
+  lastX = e.clientX;
+  lastY = e.clientY;
+
+  container.setPointerCapture(e.pointerId);
+});
+
+container.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+
+  const deltaX = e.clientX - lastX;
+  const deltaY = e.clientY - lastY;
+
+  lastX = e.clientX;
+  lastY = e.clientY;
+
+  yaw -= deltaX * sensitivity;
+  pitch -= deltaY * sensitivity;
+
+  yaw = THREE.MathUtils.clamp(yaw, -maxYaw, maxYaw);
+
+  pitch = THREE.MathUtils.clamp(
+    pitch,
+    minPitch,
+    maxPitch
+  );
+
+  updateCamera();
+});
+
+container.addEventListener("pointerup", () => {
+  dragging = false;
+});
+
+container.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
+// CAMERA BUTTONS
+
+document.getElementById("driverBtn").onclick = resetCamera;
+
+document.getElementById("cabinBtn").onclick = resetCamera;
+
+document.getElementById("resetBtn").onclick = resetCamera;
+
+updateCamera();
+
 
 
 const container = document.getElementById("scene");
