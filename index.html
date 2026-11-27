@@ -3,11 +3,22 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Taxi Smartphone 3D Interior</title>
+
   <link rel="stylesheet" href="style.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
 </head>
 <body>
+
   <div id="loading">3D SALON YUKLANMOQDA...</div>
 
   <div id="app">
@@ -29,23 +40,23 @@
     </div>
 
     <footer>
-      <span> TAXI SMARTPHONE</span>
+      <span>TAXI SMARTPHONE</span>
       <span>3D PROTOTYPE 1.0</span>
     </footer>
   </div>
 
   <script type="module">
-  window.addEventListener("error", (e) => {
-    document.getElementById("loading").textContent =
-      "XATOLIK: " + e.message;
-  });
-
-  window.addEventListener("unhandledrejection", (e) => {
-    document.getElementById("loading").textContent =
-      "MODUL XATOSI: " + e.reason;
-  });
-
-  import("./script.js");
+    try {
+      await import("./script.js");
+    } catch (error) {
+      console.error(error);
+      const loading = document.getElementById("loading");
+      loading.style.display = "grid";
+      loading.style.padding = "20px";
+      loading.style.fontSize = "12px";
+      loading.textContent = "XATOLIK: " + error.message;
+    }
   </script>
+
 </body>
 </html>
