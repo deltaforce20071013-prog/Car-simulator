@@ -34,6 +34,18 @@
     </footer>
   </div>
 
-  <script type="module" src="script.js"></script>
+  <script type="module">
+  window.addEventListener("error", (e) => {
+    document.getElementById("loading").textContent =
+      "XATOLIK: " + e.message;
+  });
+
+  window.addEventListener("unhandledrejection", (e) => {
+    document.getElementById("loading").textContent =
+      "MODUL XATOSI: " + e.reason;
+  });
+
+  import("./script.js");
+  </script>
 </body>
 </html>
